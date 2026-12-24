@@ -1,0 +1,13 @@
+{
+  "title": "LiteLLM",
+  "description": "OpenAI-compatible gateway on port 4000. The model \"tinyllama\" goes to the TinyLlama machine, and \"qwen\" to a vLLM machine when the workspace has one; traces go to the OpenTelemetry Collector. The master key is in ~/LITELLM_MASTER_KEY.",
+  "base": "generic/docker",
+  "tags": ["platform-lab", "ai", "llm", "gateway"],
+  "resources": {"ram": 3072, "cpu": 2, "storage": 16},
+  "ports": [{"name": "litellm", "port": 4000, "title": "LiteLLM", "type": "web", "default": true}],
+  "common_commands": [
+    {"title": "Ask tinyllama", "command": "curl -s localhost:4000/v1/chat/completions -H \"Authorization: Bearer $(cat ~/LITELLM_MASTER_KEY)\" -H 'Content-Type: application/json' -d '{\"model\":\"tinyllama\",\"messages\":[{\"role\":\"user\",\"content\":\"Say hi\"}],\"max_tokens\":20}'"},
+    {"title": "Config", "command": "cat /opt/lab/litellm/config.yaml"},
+    {"title": "Logs", "command": "sudo docker logs --tail 50 litellm"}
+  ]
+}

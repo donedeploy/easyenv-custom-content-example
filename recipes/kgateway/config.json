@@ -1,0 +1,13 @@
+{
+  "title": "kgateway",
+  "description": "k3s with kgateway (Gateway API v1.7.0) on port 8080: /whoami to a demo app in the cluster, /v1 to the lab's LiteLLM machine.",
+  "base": "generic/k3s",
+  "tags": ["platform-lab", "kubernetes", "gateway-api", "kgateway"],
+  "resources": {"ram": 4096, "cpu": 2, "storage": 16},
+  "ports": [{"name": "gateway", "port": 8080, "title": "Gateway", "type": "web", "default": true}],
+  "common_commands": [
+    {"title": "Gateway", "command": "kubectl -n lab get gateway,httproute"},
+    {"title": "Echo", "command": "curl -s localhost:8080/whoami"},
+    {"title": "kgateway pods", "command": "kubectl -n kgateway-system get pods"}
+  ]
+}

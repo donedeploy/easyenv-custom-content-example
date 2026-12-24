@@ -1,0 +1,19 @@
+{
+  "title": "Platform lab: AI gateway with identity and observability",
+  "description": "Seven machines wired together: Traefik is the front door (/llm, /auth, /metrics), LiteLLM routes \"tinyllama\" to TinyLlama on llama.cpp, Keycloak holds the identities, kgateway puts the same LiteLLM behind the Gateway API, and every one sends traces and metrics through the OpenTelemetry Collector into VictoriaMetrics. Each machine finds the others by itself, as they come up.",
+  "tags": [
+    "platform-lab",
+    "ai",
+    "observability"
+  ],
+  "recipes": [
+    "recipes/traefik",
+    "recipes/litellm",
+    "recipes/tinyllama",
+    "recipes/keycloak",
+    "recipes/otel",
+    "recipes/victoriametrics",
+    "recipes/kgateway"
+  ],
+  "primary_recipe": "recipes/traefik"
+}

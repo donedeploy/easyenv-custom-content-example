@@ -1,0 +1,15 @@
+{
+  "title": "TinyLlama",
+  "description": "TinyLlama 1.1B Chat (4-bit) on llama.cpp's server, OpenAI-compatible as \"tinyllama\" on port 8000, with Prometheus metrics on /metrics. Runs on any x86 CPU.",
+  "base": "generic/docker",
+  "tags": ["platform-lab", "ai", "llm", "llama.cpp"],
+  "resources": {"ram": 4096, "cpu": 4, "storage": 15},
+  "ports": [{"name": "openai", "port": 8000, "title": "OpenAI API", "type": "service", "default": true}],
+  "common_commands": [
+    {"title": "Health", "command": "curl -s localhost:8000/health"},
+    {"title": "Models", "command": "curl -s localhost:8000/v1/models"},
+    {"title": "Ask", "command": "curl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{\"model\":\"tinyllama\",\"messages\":[{\"role\":\"user\",\"content\":\"Say hi\"}],\"max_tokens\":20}'"},
+    {"title": "Metrics", "command": "curl -s localhost:8000/metrics | grep -v '^#'"},
+    {"title": "Logs", "command": "sudo docker logs --tail 50 tinyllama"}
+  ]
+}

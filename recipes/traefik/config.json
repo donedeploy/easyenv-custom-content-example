@@ -1,0 +1,16 @@
+{
+  "title": "Traefik",
+  "description": "The lab's front door on port 80: /llm to LiteLLM, /auth to Keycloak, /metrics to VictoriaMetrics. Dashboard on 8080, traces to the collector.",
+  "base": "generic/docker",
+  "tags": ["platform-lab", "proxy", "traefik"],
+  "resources": {"ram": 2048, "cpu": 2, "storage": 16},
+  "ports": [
+    {"name": "web", "port": 80, "title": "Lab", "type": "web", "default": true},
+    {"name": "dashboard", "port": 8080, "title": "Traefik dashboard", "type": "web"}
+  ],
+  "common_commands": [
+    {"title": "Routes", "command": "cat /opt/lab/traefik/dynamic/routes.yaml"},
+    {"title": "Keycloak through the door", "command": "curl -sI localhost/auth/realms/platform"},
+    {"title": "Logs", "command": "sudo docker logs --tail 50 traefik"}
+  ]
+}

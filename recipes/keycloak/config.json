@@ -1,0 +1,13 @@
+{
+  "title": "Keycloak",
+  "description": "Keycloak under /auth on port 8080 with the realm \"platform\": client \"lab-service\" (client credentials) and user dev/dev. Admin: admin/admin.",
+  "base": "generic/docker",
+  "tags": ["platform-lab", "identity", "keycloak"],
+  "resources": {"ram": 3072, "cpu": 2, "storage": 16},
+  "ports": [{"name": "keycloak", "port": 8080, "title": "Keycloak", "type": "web", "default": true}],
+  "common_commands": [
+    {"title": "Service token", "command": "curl -s -d grant_type=client_credentials -d client_id=lab-service -d client_secret=lab-service-secret localhost:8080/auth/realms/platform/protocol/openid-connect/token"},
+    {"title": "Ready", "command": "curl -s localhost:9000/auth/health/ready"},
+    {"title": "Logs", "command": "sudo docker logs --tail 50 keycloak"}
+  ]
+}

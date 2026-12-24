@@ -1,0 +1,13 @@
+{
+  "title": "VictoriaMetrics",
+  "description": "Time series database for the lab: Prometheus remote write, OTLP metrics and PromQL on port 8428.",
+  "base": "generic/docker",
+  "tags": ["platform-lab", "observability", "metrics"],
+  "resources": {"ram": 2048, "cpu": 2, "storage": 16},
+  "ports": [{"name": "vmui", "port": 8428, "title": "VMUI", "type": "web", "default": true}],
+  "common_commands": [
+    {"title": "Health", "command": "curl -s localhost:8428/health"},
+    {"title": "Series count", "command": "curl -s 'localhost:8428/api/v1/series/count'"},
+    {"title": "Logs", "command": "sudo docker logs --tail 50 victoriametrics"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "kgateway: the shop route never reaches the shop",
+  "box_name": "kgateway",
+  "base": "recipes/kgateway",
+  "difficulty": "hard",
+  "suggested_time": "25",
+  "tags": ["platform-lab", "kubernetes", "gateway-api", "kgateway"],
+  "archive_path": "/home/easyenv/shop",
+  "editor_default_file": "/home/easyenv/shop/route.yaml",
+  "common_commands": [
+    {"title": "Through the gateway", "command": "curl -si localhost:8080/shop | head -5"},
+    {"title": "Route status", "command": "kubectl -n shop get httproute shop -o yaml"},
+    {"title": "Apply", "command": "kubectl apply -f ~/shop/route.yaml"}
+  ]
+}

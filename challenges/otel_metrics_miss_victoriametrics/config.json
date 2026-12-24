@@ -1,0 +1,15 @@
+{
+  "title": "OpenTelemetry: the collector runs, but VictoriaMetrics never gets a metric",
+  "box_name": "VictoriaMetrics",
+  "base": "recipes/victoriametrics",
+  "difficulty": "medium",
+  "suggested_time": "20",
+  "tags": ["platform-lab", "opentelemetry", "victoriametrics", "observability"],
+  "archive_path": "/home/easyenv/collector",
+  "editor_default_file": "/home/easyenv/collector/config.yaml",
+  "common_commands": [
+    {"title": "Collector logs", "command": "sudo docker logs --tail 50 collector"},
+    {"title": "Restart collector", "command": "sudo docker restart collector"},
+    {"title": "Collector series in VictoriaMetrics", "command": "curl -s 'localhost:8428/api/v1/query?query=count(%7B__name__%3D~%22otelcol_.*%22%7D)'"}
+  ]
+}

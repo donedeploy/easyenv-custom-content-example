@@ -1,0 +1,15 @@
+{
+  "title": "LiteLLM: every call to the \"chat\" model fails",
+  "box_name": "LiteLLM",
+  "base": "recipes/litellm",
+  "difficulty": "medium",
+  "suggested_time": "20",
+  "tags": ["platform-lab", "litellm", "ai", "gateway"],
+  "archive_path": "/home/easyenv/gateway",
+  "editor_default_file": "/home/easyenv/gateway/config.yaml",
+  "common_commands": [
+    {"title": "Ask", "command": "~/gateway/ask.sh 'Say hi'"},
+    {"title": "Restart LiteLLM", "command": "sudo docker restart litellm"},
+    {"title": "LiteLLM logs", "command": "sudo docker logs --tail 50 litellm"}
+  ]
+}

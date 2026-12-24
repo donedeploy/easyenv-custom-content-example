@@ -1,0 +1,14 @@
+{
+  "title": "Keycloak: the orders service cannot get a token",
+  "box_name": "Keycloak",
+  "base": "recipes/keycloak",
+  "difficulty": "medium",
+  "suggested_time": "20",
+  "tags": ["platform-lab", "keycloak", "identity", "oauth"],
+  "archive_path": "/home/easyenv/orders",
+  "editor_default_file": "/home/easyenv/orders/.env",
+  "common_commands": [
+    {"title": "Get a token as the service", "command": "~/orders/get-token.sh"},
+    {"title": "Admin CLI login", "command": "sudo docker exec keycloak /opt/keycloak/bin/kcadm.sh config credentials --server http://localhost:8080/auth --realm master --user admin --password admin"}
+  ]
+}

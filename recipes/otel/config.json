@@ -1,0 +1,16 @@
+{
+  "title": "OpenTelemetry Collector",
+  "description": "The lab's collector: OTLP on 4317 (gRPC) and 4318 (HTTP), scrapes vLLM, Keycloak and Traefik, turns traces into metrics and writes everything to VictoriaMetrics.",
+  "base": "generic/docker",
+  "tags": ["platform-lab", "observability", "opentelemetry"],
+  "resources": {"ram": 2048, "cpu": 2, "storage": 16},
+  "ports": [
+    {"name": "otlp_http", "port": 4318, "title": "OTLP HTTP", "type": "service", "default": true},
+    {"name": "otlp_grpc", "port": 4317, "title": "OTLP gRPC", "type": "service"}
+  ],
+  "common_commands": [
+    {"title": "Config", "command": "cat /opt/lab/otel/config.yaml"},
+    {"title": "Rewire now", "command": "sudo /opt/lab/otel/render"},
+    {"title": "Logs", "command": "sudo docker logs --tail 50 otel"}
+  ]
+}

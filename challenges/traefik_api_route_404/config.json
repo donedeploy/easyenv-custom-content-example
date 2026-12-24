@@ -1,0 +1,15 @@
+{
+  "title": "Traefik: /api answers 404 and the API is up",
+  "box_name": "Traefik",
+  "base": "recipes/traefik",
+  "difficulty": "easy",
+  "suggested_time": "15",
+  "tags": ["platform-lab", "traefik", "proxy"],
+  "archive_path": "/home/easyenv/proxy",
+  "editor_default_file": "/home/easyenv/proxy/api.yaml",
+  "common_commands": [
+    {"title": "Through Traefik", "command": "curl -si localhost/api/orders | head -5"},
+    {"title": "Straight to the API", "command": "curl -s localhost:9100/orders"},
+    {"title": "Traefik routers", "command": "curl -s localhost:8080/api/http/routers | python3 -m json.tool"}
+  ]
+}

@@ -1,0 +1,20 @@
+      register: grade
+      changed_when: false
+      failed_when: false
+
+    - name: Collect the graded tests
+      ansible.builtin.set_fact:
+        tests: "{{ (grade.stdout | from_json).tests }}"
+
+    - name: Build summary
+      ansible.builtin.set_fact:
+        summary:
+          passed: "{{ (tests | selectattr('passed') | list | length) | int }}"
+          failed: "{{ (tests | rejectattr('passed') | list | length) | int }}"
+          total: "{{ (tests | length) | int }}"
+
+    - name: Write results JSON
+      ansible.builtin.copy:
+        dest: "{{ results_path }}"
+        content: "{{ {'tests': tests, 'summary': summary} | to_nice_json }}"
+        mode: '0644'

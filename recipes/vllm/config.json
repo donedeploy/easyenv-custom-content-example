@@ -1,0 +1,14 @@
+{
+  "title": "vLLM",
+  "description": "vLLM on CPU serving Qwen2.5 0.5B Instruct as \"qwen\", OpenAI-compatible on port 8000.",
+  "base": "generic/docker",
+  "tags": ["platform-lab", "ai", "llm", "vllm"],
+  "resources": {"ram": 8192, "cpu": 4, "storage": 30},
+  "ports": [{"name": "openai", "port": 8000, "title": "OpenAI API", "type": "service", "default": true}],
+  "common_commands": [
+    {"title": "Health", "command": "curl -s localhost:8000/health && echo ok"},
+    {"title": "Models", "command": "curl -s localhost:8000/v1/models"},
+    {"title": "Ask", "command": "curl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{\"model\":\"qwen\",\"messages\":[{\"role\":\"user\",\"content\":\"Say hi\"}],\"max_tokens\":20}'"},
+    {"title": "Logs", "command": "sudo docker logs --tail 50 vllm"}
+  ]
+}

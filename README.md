@@ -13,8 +13,8 @@ judge fails until the problem is fixed.
 
 1. Copy this repository into a **private** repository of your own (or download
    it as a `.zip`).
-2. In EasyEnv, open **Storage > Custom recipes > Sources** and choose
-   **Add a recipe source**:
+2. In EasyEnv, open **Account > Files > Custom Recipes** and, under **Sources**,
+   choose **Add source**:
    - **A GitHub repository**: pick your copy and a branch. The repository is
      read through your account's GitHub connection.
    - **An archive in Custom recipes**: upload the `.zip` or `.tar.gz` to Custom
@@ -22,6 +22,8 @@ judge fails until the problem is fixed.
 3. EasyEnv syncs the source and shows every folder as **Synced** or **Refused**,
    with the reason. The recipes and the template appear when you create a lab,
    and the challenges in your question library. Only your account sees them.
+
+More in the docs: https://easyenv.io/docs/account/files#custom-recipes
 
 Push a change and sync again to update. Remove the source and its recipes,
 template and challenges go with it.
